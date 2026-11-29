@@ -37,3 +37,7 @@ npm run preview
 The app stores preferences and expense records in the browser's `localStorage`. It does not currently use a backend or database. No environment variables are required.
 
 Sample preferences and expenses are defined in `src/data.ts`.
+
+## GitHub Pages
+
+Every push to `main` builds and deploys the site to [GitHub Pages](https://esaikiran334-ctrl.github.io/Budget-planner/). The Vite base path and router basename are configured for this repository.
