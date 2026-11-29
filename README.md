@@ -40,4 +40,4 @@ Sample preferences and expenses are defined in `src/data.ts`.
 
 ## GitHub Pages
 
-Every push to `main` builds and deploys the site to [GitHub Pages](https://esaikiran334-ctrl.github.io/Budget-planner/). The Vite base path and router basename are configured for this repository.
+For the first deployment, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. After that, every push to `main` builds and deploys the site to [GitHub Pages](https://esaikiran334-ctrl.github.io/Budget-planner/). The Vite base path and router basename are configured for this repository.
