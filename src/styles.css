@@ -620,6 +620,7 @@ html:lang(hi) .page-intro h1, html:lang(hi) .card-title-row h3 { font-family: in
 .stat-icon.cream { color: #9a652e; background: #fff3e5; }
 .stat-value { color: var(--ink); font-size: 22px; animation: value-pop .5s ease both; }
 .stat-foot { color: #65746a; font-size: 10px; }
+.stat-foot.warning { color: #a34728; font-weight: 700; }
 .dashboard-grid, .dashboard-chart-grid { gap: 15px; }
 .dashboard-grid { margin-bottom: 15px; }
 .dashboard-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin: 0 0 15px; }

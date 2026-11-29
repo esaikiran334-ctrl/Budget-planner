@@ -199,8 +199,8 @@ function Card({ children, className = '', id }: { children: ReactNode; className
   return <section id={id} className={`card ${className}`}>{children}</section>
 }
 
-function StatCard({ label, value, note, icon: Icon, tone = 'sage', trend }: { label: string; value: string; note: string; icon: typeof Wallet; tone?: string; trend?: 'up' | 'down' }) {
-  return <Card className="stat-card"><div className="stat-head"><span>{label}</span><span className={`stat-icon ${tone}`}><Icon size={18} /></span></div><strong key={value} className="stat-value">{value}</strong><div className="stat-foot">{trend && <span className={`trend ${trend}`}>{trend === 'up' ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}</span>}{note}</div></Card>
+function StatCard({ label, value, note, icon: Icon, tone = 'sage', trend, warning = false }: { label: string; value: string; note: string; icon: typeof Wallet; tone?: string; trend?: 'up' | 'down'; warning?: boolean }) {
+  return <Card className="stat-card"><div className="stat-head"><span>{label}</span><span className={`stat-icon ${tone}`}><Icon size={18} /></span></div><strong key={value} className="stat-value">{value}</strong><div className={`stat-foot ${warning ? 'warning' : ''}`} role={warning ? 'alert' : undefined}>{trend && <span className={`trend ${trend}`}>{trend === 'up' ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}</span>}{note}</div></Card>
 }
 
 function HomePage({ ctx }: { ctx: Context }) {
@@ -249,7 +249,7 @@ function Dashboard({ ctx }: { ctx: Context }) {
     return acc
   }, []).sort((a, b) => b.value - a.value).slice(0, 6)
   const displayCategoryData = categoryData.map((item) => ({ ...item, name: translatedCategory(item.name, t) }))
-  const remaining = data.preferences.income - spend
+  const remaining = data.preferences.income - spend - savingsBudget
   const utilization = data.preferences.income ? Math.min(100, Math.round(spend / data.preferences.income * 100)) : 0
   return <>
     <PageIntro eyebrow={t('dashboardEyebrow')} title={t('dashboard')} description={`${t('welcomeBack', { name: data.preferences.name })}. ${t('dashboardDescription')}`} action={<Link className="button secondary" to="/expenses">{t('viewExpenses')} <ArrowRight size={15} /></Link>} />
@@ -257,7 +257,7 @@ function Dashboard({ ctx }: { ctx: Context }) {
       <StatCard label={t('monthlyIncome')} value={formatMoney(data.preferences.income, data.preferences.currency, language)} note={t('plannedIncome')} icon={Wallet} />
       <StatCard label={t('totalExpenses')} value={formatMoney(spend, data.preferences.currency, language)} note={t('transactionsThisMonth', { count: monthExpenses.length })} icon={CreditCard} tone="peach" />
       <StatCard label={t('monthlySavings')} value={formatMoney(savingsBudget, data.preferences.currency, language)} note={t('monthlySavingsPlanNote')} icon={Target} tone="blue" trend="up" />
-      <StatCard label={t('remainingBalance')} value={formatMoney(remaining, data.preferences.currency, language)} note={remaining >= 0 ? t('incomeMinusExpenses') : t('spendingAboveIncome')} icon={TrendingUp} tone="cream" />
+      <StatCard label={t('remainingBalance')} value={formatMoney(remaining, data.preferences.currency, language)} note={remaining >= 0 ? t('remainingAfterExpensesAndSavings') : t('expensesAndSavingsExceedIncome')} icon={TrendingUp} tone="cream" warning={remaining < 0} />
     </div>
     <div className="dashboard-grid">
       <Card className="overview-card"><div className="card-title-row"><div><h3>{t('spendingOverview')}</h3><p>{t('budgetThoughtfullyDivided')}</p></div><Link className="text-link" to="/planner">{t('adjustBudget')} <ArrowRight size={14} /></Link></div>
